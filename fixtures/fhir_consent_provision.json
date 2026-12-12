@@ -1,0 +1,104 @@
+{
+  "tenant_id": "hosp-privacy-01",
+  "subject_id": "synth-patient-1003",
+  "policy_version": "roi-policy-v3",
+  "feed_current": true,
+  "scope_complete": true,
+  "evaluated_at": "2026-06-01T12:00:00Z",
+  "request": {
+    "id": "ROI-46",
+    "recipient": "Practitioner/synth-pract-2001",
+    "recipient_role": "attorney",
+    "recipient_verified": true,
+    "purpose": "legal",
+    "requested_classes": [
+      "general_med"
+    ],
+    "signed": true,
+    "expired": false,
+    "revoked": false,
+    "authorized_classes": [
+      "general_med"
+    ]
+  },
+  "fhir_consent": {
+    "resourceType": "Consent",
+    "id": "synth-consent-301",
+    "status": "active",
+    "scope": {
+      "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+      "code": "patient-privacy"
+    },
+    "category": [
+      {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "OPTIN"
+          }
+        ]
+      }
+    ],
+    "patient": {
+      "reference": "Patient/synth-patient-1003"
+    },
+    "dateTime": "2026-01-01T00:00:00Z",
+    "provision": [
+      {
+        "type": "permit",
+        "period": {
+          "start": "2026-01-01",
+          "end": "2026-12-31"
+        },
+        "actor": [
+          {
+            "member": {
+              "reference": "Practitioner/synth-pract-2001"
+            },
+            "role": {
+              "coding": [
+                {
+                  "system": "https://example.invalid/synthetic/roles",
+                  "code": "attorney"
+                }
+              ]
+            }
+          }
+        ],
+        "class": [
+          {
+            "coding": [
+              {
+                "system": "https://example.invalid/synthetic/data-classes",
+                "code": "general_med"
+              }
+            ]
+          },
+          {
+            "coding": [
+              {
+                "system": "https://example.invalid/synthetic/data-classes",
+                "code": "part2_sud"
+              }
+            ]
+          }
+        ],
+        "provision": [
+          {
+            "type": "deny",
+            "class": [
+              {
+                "coding": [
+                  {
+                    "system": "https://example.invalid/synthetic/data-classes",
+                    "code": "part2_sud"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

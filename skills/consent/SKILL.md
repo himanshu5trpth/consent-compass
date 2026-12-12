@@ -34,6 +34,7 @@ Checking whether a 2022 faxed ROI actually covers today's behavioral health note
 ## Reusable Bundled Artifacts
 
 - `scripts/evidence_store.py` — SHA-256 provenance, tenant/subject isolation, effective/recorded/ingested timestamps.
+- `scripts/fhir_consent.py` — FHIR R4 `Consent.provision` nested permit/deny trees as tri-valued (`match`/`mismatch`/`unknown`) period, actor, and class predicates.
 - `scripts/neurosymbolic.py` — Typed KG, role-labelled HG, acyclic `WorkflowDAG`, tri-state checks, `draft_gate()`.
 - `scripts/ontology_io.py` — Fixed-context JSON-LD 1.1 serializer and SHACL shape validator.
 - `scripts/domain_engine.py` — Domain-specific workflow engine for Consent Compass.
